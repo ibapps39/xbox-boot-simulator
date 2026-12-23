@@ -6,6 +6,8 @@ A small, readable Three.js project that renders a procedural Xbox-inspired boot 
 
 The project is a static site with no build step. Open `index.html` through any static web server, or publish the repository with GitHub Pages. The page loads Three.js 0.174.0 as an ES module from jsDelivr and does not need npm or a bundler.
 
+For the first GitHub Pages deploy, open **Settings → Pages** and set the build source to **GitHub Actions**. Then rerun the failed deployment in **Actions** (or push another commit). GitHub Pages availability for a private repository depends on the account plan; if it is unavailable, the repository must be public or use a plan that supports private-repository Pages.
+
 ## Learn from the source
 
 - `index.html` contains the semantic page, simulator controls, and boot-stage timeline.
