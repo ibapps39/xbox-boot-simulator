@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07110e" />
+    <meta name="description" content="A real-time, procedural Three.js study of the original Xbox boot animation." />
+    <title>Xbox Boot Lab — Procedural Boot Simulator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#top" aria-label="Xbox Boot Lab home">
+          <span class="wordmark-mark" aria-hidden="true">X</span>
+          <span>BOOT<span class="wordmark-light">LAB</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot" aria-hidden="true"></span> PROCEDURAL SIMULATION <span class="topbar-divider">/</span> THREE.JS</div>
+      </header>
+
+      <main id="top">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">A REAL-TIME RECONSTRUCTION STUDY</p>
+            <h1 id="page-title">Shape the <span>startup.</span></h1>
+            <p class="intro-copy">A live, procedural take on the original Xbox boot sequence. Change the form while it renders — every frame is generated in your browser.</p>
+          </div>
+          <div class="intro-stamp" aria-label="Eight second boot sequence">
+            <span class="stamp-number">08</span>
+            <span class="stamp-label">SECOND<br />SEQUENCE</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Boot simulator and controls">
+          <div class="display-column">
+            <section class="monitor" aria-label="Three-dimensional boot animation">
+              <div class="monitor-topline">
+                <span><span class="live-dot" aria-hidden="true"></span> LIVE RENDER</span>
+                <span class="monitor-resolution">WEBGL / REAL TIME</span>
+              </div>
+              <div class="stage" id="stage">
+                <div class="stage-grid" aria-hidden="true"></div>
+                <div class="stage-copy">
+                  <span class="stage-kicker" id="stage-kicker">SYSTEM STANDBY</span>
+                  <strong id="stage-title">Ready when you are.</strong>
+                  <span class="stage-hint" id="stage-hint">Power on to play the boot sequence.</span>
+                </div>
+                <div class="stage-readout" aria-hidden="true"><span>BOOT</span><strong id="stage-time">00:00</strong></div>
+                <div class="boot-progress" aria-hidden="true"><span id="boot-progress-fill"></span></div>
+                <div class="stage-corner stage-corner-tl" aria-hidden="true"></div>
+                <div class="stage-corner stage-corner-br" aria-hidden="true"></div>
+              </div>
+              <div class="monitor-bottomline">
+                <span id="render-state">SCENE READY</span>
+                <span>NO FIRMWARE · NO VIDEO</span>
+              </div>
+            </section>
+
+            <div class="transport" aria-label="Sequence playback controls">
+              <button class="button button-primary" id="play-button" type="button">
+                <span class="button-icon" aria-hidden="true">▶</span><span>POWER ON</span>
+              </button>
+              <button class="button button-secondary" id="pause-button" type="button" disabled>
+                <span class="button-icon" aria-hidden="true">Ⅱ</span><span>PAUSE</span>
+              </button>
+              <button class="button button-quiet" id="reset-button" type="button" disabled>RESET</button>
+              <div class="transport-time"><span id="elapsed-time">00.0</span><span class="time-separator">/</span><span>08.0 SEC</span></div>
+            </div>
+
+            <section class="boot-chain" aria-labelledby="chain-title">
+              <div class="section-heading">
+                <div><p class="eyebrow">THE BOOT CHAIN</p><h2 id="chain-title">Four stages. One handoff.</h2></div>
+                <span class="chain-note">SIMPLIFIED VISUAL TIMELINE</span>
+              </div>
+              <ol class="chain-list" id="chain-list">
+                <li class="chain-step is-current" data-stage="0"><span class="step-number">01</span><span class="step-name">MCPX ROM</span><span class="step-state">STANDBY</span></li>
+                <li class="chain-step" data-stage="1"><span class="step-number">02</span><span class="step-name">2BL LOADER</span><span class="step-state">STANDBY</span></li>
+                <li class="chain-step" data-stage="2"><span class="step-number">03</span><span class="step-name">KERNEL</span><span class="step-state">STANDBY</span></li>
+                <li class="chain-step" data-stage="3"><span class="step-number">04</span><span class="step-name">STARTUP</span><span class="step-state">STANDBY</span></li>
+              </ol>
+              <p class="chain-explainer" id="chain-explainer" aria-live="polite">The animation is a visual study; the hardware stages are shown as an educational timeline.</p>
+            </section>
+          </div>
+
+          <aside class="control-panel" aria-labelledby="controls-title">
+            <div class="panel-heading">
+              <div><p class="eyebrow">LIVE PARAMETERS</p><h2 id="controls-title">Shape controls</h2></div>
+              <span class="panel-led" aria-hidden="true"></span>
+            </div>
+            <p class="panel-copy">Adjust a value at any time. The mesh updates on the next animation frame.</p>
+
+            <div class="control-group">
+              <div class="control-label"><label for="lobes">Lobes</label><output id="lobes-value" for="lobes">5</output></div>
+              <input id="lobes" type="range" min="2" max="12" step="1" value="5" />
+              <div class="range-ends"><span>ROUND</span><span>COMPLEX</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><label for="amplitude">Surface distortion</label><output id="amplitude-value" for="amplitude">0.22</output></div>
+              <input id="amplitude" type="range" min="0" max="0.48" step="0.01" value="0.22" />
+              <div class="range-ends"><span>SMOOTH</span><span>RUGGED</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><label for="breath">Pulse</label><output id="breath-value" for="breath">0.10</output></div>
+              <input id="breath" type="range" min="0" max="0.24" step="0.01" value="0.10" />
+              <div class="range-ends"><span>STILL</span><span>BREATHING</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><label for="rotation">Rotation</label><output id="rotation-value" for="rotation">0.35×</output></div>
+              <input id="rotation" type="range" min="0" max="1.5" step="0.05" value="0.35" />
+              <div class="range-ends"><span>OFF</span><span>FAST</span></div>
+            </div>
+
+            <div class="panel-divider"></div>
+            <div class="render-facts">
+              <div><span>GEOMETRY</span><strong>Deformed sphere</strong></div>
+              <div><span>UPDATE</span><strong>Every animation frame</strong></div>
+              <div><span>ASSETS</span><strong>Procedural / original</strong></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="learning" aria-labelledby="learning-title">
+          <div class="learning-intro">
+            <p class="eyebrow">UNDER THE SURFACE</p>
+            <h2 id="learning-title">A shape made of math.</h2>
+            <p>This scene is built from source code, not a video. The mesh starts as a sphere, then each vertex is pushed along its normal by a few animated wave functions.</p>
+          </div>
+          <div class="formula-card">
+            <span class="formula-label">PER-VERTEX RADIUS</span>
+            <code>r = base + (wave × distortion) + pulse</code>
+            <p>Move the controls to change the inputs. JavaScript rewrites the vertex positions, recalculates the normals, and Three.js draws the updated shape.</p>
+          </div>
+          <a class="source-link" href="https://xboxdevwiki.net/Boot_Process" target="_blank" rel="noreferrer">READ THE BOOT PROCESS <span aria-hidden="true">↗</span></a>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>AN EDUCATIONAL, PROCEDURAL RECREATION — NOT XBOX FIRMWARE.</span>
+        <a href="https://github.com/mstan/xboxllr/blob/master/docs/NATIVE-BOOT-INTRO.md" target="_blank" rel="noreferrer">NATIVE BOOT INTRO NOTES <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
